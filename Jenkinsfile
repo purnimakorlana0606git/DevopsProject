@@ -2,6 +2,11 @@
 pipeline {
     agent any
 
+    environment {
+        KUBECONFIG = 'C:\\Users\\Pornima\\.kube\\config'
+    }
+
+
     stages {
 
         stage('Checkout') {
