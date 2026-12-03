@@ -25,6 +25,14 @@ pipeline {
             }
         }
 
+        stage('Check Docker') {
+    steps {
+        bat 'where docker'
+        bat 'docker --version'
+        bat 'docker info'
+    }
+}
+
         stage('Docker Build') {
             steps {
                 echo 'Building Hospital Management Docker image'
@@ -35,7 +43,7 @@ pipeline {
         stage('Kubernetes Deployment') {
             steps {
                 echo 'Deploying application to Kubernetes'
-                bat 'kubectl apply -f kubernetes\\deployment.yaml'
+                bat 'kubectl apply -f kubernets\\deployment.yaml'
             }
         }
 
