@@ -1,0 +1,26 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: hospital-management
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: hospital-management
+
+  template:
+    metadata:
+      labels:
+        app: hospital-management
+
+    spec:
+      containers:
+        - name: hospital-management
+          image: hospital-management:latest
+          imagePullPolicy: Never
+          stdin: true
+          tty: true
